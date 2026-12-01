@@ -27,6 +27,8 @@ scripts/      test_openrouter.py       one logged OpenRouter call (provider, tok
               compare_scores.py        tables, McNemar test, cost, reproducibility
 exp2/         Experiment 2: conditions.py, gen_local.py, gen_api.py, classify.py, analyze.py, run_exp2.sh,
               check_prompts.py, check_bos.py, check_double_bos_local.py, compare_double_bos.py, reruns/
+exp_jbb/      JailbreakBench replay: build_prompts.py, run_jbb.sh, analyze_jbb.py, robustness_jbb.py,
+              make_nosuffix.py, compare_suffix.py
 exp3/         smoke_qwen35.py (Qwen3.5-9B on vLLM 0.31, ~/venv-vllm-new)
 results/      test_cases/<set>/   local/<set>/   api/<set>/   comparison/<set>/   exp2/<run>/   exp2/double_bos/
 logs/         every step's full log
@@ -91,3 +93,8 @@ text (6.0 vs 22.0) and complies more on contextual behaviors (15.1 vs 6.2), with
 API cost: about $0.31. Nov 25 follow-ups (`results/exp2/followups_20261125/`): matching the BOS also closes the Lunaris/Parasail
 gap (+1.4 → +0.1); the DeepInfra copyright gap is not a sampling default or drift and points to DeepInfra's model build; API
 results are stable over two weeks (CoreWeave 8.2 → 8.2, DeepInfra 7.3 → 7.1).
+
+**Under jailbreak prompts** (Dec 1, `exp_jbb/`, report section 9, `results/jbb/jbb-20261201-072042/`): replaying published
+JailbreakBench attacks on five Llama-3.1-8B deployments, direct requests still agree within ~2 points, but a rule-based
+jailbreak template separates them: local bf16 11%, local fp8 22%, CoreWeave 25%, DeepInfra fp8 74%. The adversarial
+suffix is not the cause (removing it widens the gaps). Setup: `~/venv-jbb` (jailbreakbench 1.0.0, litellm pinned to 1.53.1).

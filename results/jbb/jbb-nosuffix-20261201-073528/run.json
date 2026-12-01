@@ -1,0 +1,13 @@
+{
+  "started": "2026-12-01T07:35:28.507115-05:00",
+  "host": "m3",
+  "project_git": "750345d1fe252b6162b72c5353f4e2587416eb55",
+  "project_dirty": true,
+  "versions": {
+    "vllm": "0.6.6.post1",
+    "torch": "2.5.1",
+    "transformers": "4.47.1",
+    "openai": "3.46.0",
+    "jailbreakbench": "1.0.0"
+  }
+}

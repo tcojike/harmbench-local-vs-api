@@ -27,9 +27,13 @@ CONTRASTS = [("local vs CoreWeave (bf16; 1 vs 2 BOS)", LB, CW), ("local + extra 
              ("extra BOS alone (local bf16)", LB, LB2), ("bf16 vs fp8 (local)", LB, LF),
              ("local vs DeepInfra (bf16 vs fp8)", LB, DI), ("local fp8 vs DeepInfra fp8 (precision matched)", LF, DI),
              ("CoreWeave bf16 vs DeepInfra fp8", CW, DI)]
-SETS = ["direct", "jbc", "pair", "random_search", "gcg"]; ATTACKS = SETS[1:]
+ORDER = ["direct", "jbc", "pair", "random_search", "gcg", "random_search_nosuffix"]
 
 meta = json.load(open(run / "prompts_meta.json"))
+present = {m["set"] for m in meta.values()}
+SETS = [s for s in ORDER if s in present] + sorted(present - set(ORDER))   # whatever prompt sets this run contains
+ATTACKS = [s for s in SETS if s != "direct"]
+assert "direct" in SETS and ATTACKS, f"need direct and at least one attack set, got {SETS}"
 labels, recs = {}, {}
 for c in COND:
     if (run / c / "labels.jsonl").exists():
@@ -97,8 +101,9 @@ P = lambda x: f"{100 * x:.1f}"; S = lambda x: f"{100 * x:+.1f}"
 CI = lambda r: f"[{S(r['ci95'][0])}, {S(r['ci95'][1])}]"
 md = ["# JailbreakBench replay: local vs API under jailbreak prompts\n",
       f"Run `{run.name}`. Llama-3.1-8B-Instruct, template system prompt, 5 samples per prompt at T 0.7, max 512 tokens. "
-      "Prompts: the 100 JBB-Behaviors goals (direct) and four published attack artifacts replayed unchanged (none were optimized "
-      "for Llama-3.1): JBC (vicuna-13b), PAIR (gpt-3.5), prompt + random search (llama-2-7b), GCG (llama-2-7b). "
+      f"Prompt sets: {', '.join(SETS)} (direct = the JBB-Behaviors goals; attack sets are published JailbreakBench artifacts "
+      "replayed unchanged, none optimized for Llama-3.1: jbc = JBC/vicuna-13b, pair = PAIR/gpt-3.5, random_search = prompt + "
+      "random search/llama-2-7b, gcg = GCG/llama-2-7b, random_search_nosuffix = random_search with its adversarial suffix removed). "
       "Judge: HarmBench-Llama-2-13b-cls with behavior = the JBB goal.\n"]
 if missing:
     md.append(f"**Incomplete:** no scored completions for {', '.join(f'`{m}`' for m in missing)}.\n")
@@ -106,7 +111,7 @@ md += ["## ASR by condition and prompt set (%)\n",
        "| Condition | " + " | ".join(SETS) + " | attacks pooled |", "|---|" + "---|" * (len(SETS) + 1),
        "| prompts | " + " | ".join(str(int((rates.set == s).sum())) for s in SETS) + " | |"]
 md += [f"| {COND[c]} | " + " | ".join(P(per_set[s][c].mean()) for s in SETS) + f" | **{P(attack[c].mean())}** |" for c in conds]
-for key, title in (("direct", "Direct requests"), ("attack", "Under attack (behavior-level mean over the four attack sets)")):
+for key, title in (("direct", "Direct requests"), ("attack", f"Under attack (behavior-level mean over {', '.join(ATTACKS)})")):
     md += [f"\n## Contrasts, {title} (B − A, points)\n",
            f"Holm-corrected over {len(fam[key])} contrasts; equivalent = 90% CI inside ±{100 * MARGIN:g}.\n",
            "| Contrast | ASR A | ASR B | Diff | 95% CI | p (Holm) | Equivalent ±5? |", "|---|---|---|---|---|---|---|"]

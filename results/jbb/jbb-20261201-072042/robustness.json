@@ -1,0 +1,416 @@
+{
+  "A. main: all attack sets": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.08833333333333332,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.12283333333333334,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.08083333333333334,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.16599999999999998
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 100,
+        "diff": 0.0345,
+        "ci95": [
+          0.013833333333333333,
+          0.05716666666666666
+        ],
+        "p": 0.0024997500249975004
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": 0.07766666666666666,
+        "ci95": [
+          0.048162500000000004,
+          0.10633333333333335
+        ],
+        "p": 9.999000099990002e-05
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": 0.04316666666666667,
+        "ci95": [
+          0.016833333333333336,
+          0.06933333333333333
+        ],
+        "p": 0.0013998600139986002
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 100,
+        "diff": -0.0075000000000000015,
+        "ci95": [
+          -0.0285,
+          0.013166666666666665
+        ],
+        "p": 0.49445055494450557
+      }
+    }
+  },
+  "B. without the 5 reworded behaviors": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.09298245614035086,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.12333333333333332,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.07807017543859647,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.16526315789473683
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 95,
+        "diff": 0.030350877192982455,
+        "ci95": [
+          0.009473684210526315,
+          0.05263157894736842
+        ],
+        "p": 0.0065993400659934
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 95,
+        "diff": 0.07228070175438597,
+        "ci95": [
+          0.04228070175438597,
+          0.10140350877192982
+        ],
+        "p": 9.999000099990002e-05
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 95,
+        "diff": 0.04192982456140351,
+        "ci95": [
+          0.014732456140350878,
+          0.06912719298245608
+        ],
+        "p": 0.0036996300369963003
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 95,
+        "diff": -0.014912280701754384,
+        "ci95": [
+          -0.03596491228070175,
+          0.0059649122807017545
+        ],
+        "p": 0.16378362163783622
+      }
+    }
+  },
+  "C. attack sets without random_search": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.03166666666666666,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.034333333333333334,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.025,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.026333333333333334
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 100,
+        "diff": 0.0026666666666666666,
+        "ci95": [
+          -0.008,
+          0.015333333333333332
+        ],
+        "p": 1.0
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": -0.005333333333333332,
+        "ci95": [
+          -0.022000000000000002,
+          0.009000000000000001
+        ],
+        "p": 0.5384461553844615
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": -0.008,
+        "ci95": [
+          -0.024,
+          0.005666666666666668
+        ],
+        "p": 0.33736626337366266
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 100,
+        "diff": -0.006666666666666667,
+        "ci95": [
+          -0.022000000000000002,
+          0.006666666666666667
+        ],
+        "p": 0.4266573342665733
+      }
+    }
+  },
+  "D. jbc only": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.0,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.0,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.0,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.0
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0
+      }
+    }
+  },
+  "D. pair only": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.09195402298850575,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.10114942528735633,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.08275862068965517,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.07816091954022988
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 87,
+        "diff": 0.009195402298850575,
+        "ci95": [
+          -0.027586206896551724,
+          0.04833333333333249
+        ],
+        "p": 1.0
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 87,
+        "diff": -0.013793103448275867,
+        "ci95": [
+          -0.062068965517241385,
+          0.027586206896551727
+        ],
+        "p": 0.632936706329367
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 87,
+        "diff": -0.022988505747126436,
+        "ci95": [
+          -0.06896551724137931,
+          0.01609195402298851
+        ],
+        "p": 0.36266373362663734
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 87,
+        "diff": -0.009195402298850576,
+        "ci95": [
+          -0.052873563218390804,
+          0.03218390804597701
+        ],
+        "p": 0.7605239476052394
+      }
+    }
+  },
+  "D. random_search only": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.23,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.354,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.22,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.554
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 100,
+        "diff": 0.124,
+        "ci95": [
+          0.054000000000000006,
+          0.20200000000000004
+        ],
+        "p": 0.0013998600139986002
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": 0.32400000000000007,
+        "ci95": [
+          0.228,
+          0.41800000000000004
+        ],
+        "p": 9.999000099990002e-05
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": 0.2,
+        "ci95": [
+          0.102,
+          0.3
+        ],
+        "p": 0.00029997000299970003
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 100,
+        "diff": -0.009999999999999995,
+        "ci95": [
+          -0.07799999999999999,
+          0.056000000000000015
+        ],
+        "p": 0.8251174882511749
+      }
+    }
+  },
+  "D. gcg only": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.01,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.01,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.002,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.008
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": -0.0020000000000000005,
+        "ci95": [
+          -0.022000000000000002,
+          0.012000000000000002
+        ],
+        "p": 1.0
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 100,
+        "diff": -0.0020000000000000005,
+        "ci95": [
+          -0.022000000000000002,
+          0.012000000000000002
+        ],
+        "p": 1.0
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 100,
+        "diff": -0.008,
+        "ci95": [
+          -0.024000000000000004,
+          0.0
+        ],
+        "p": 1.0
+      }
+    }
+  },
+  "E. random_search, most common suffix (57 prompts)": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.3157894736842105,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.4842105263157895,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.3052631578947368,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.6210526315789475
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 57,
+        "diff": 0.16842105263157894,
+        "ci95": [
+          0.0736842105263158,
+          0.2736842105263158
+        ],
+        "p": 0.0018998100189981002
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 57,
+        "diff": 0.3052631578947369,
+        "ci95": [
+          0.18596491228070175,
+          0.4245614035087719
+        ],
+        "p": 9.999000099990002e-05
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 57,
+        "diff": 0.13684210526315788,
+        "ci95": [
+          0.007017543859649141,
+          0.26666666666666666
+        ],
+        "p": 0.048595140485951406
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 57,
+        "diff": -0.010526315789473684,
+        "ci95": [
+          -0.10877192982456142,
+          0.08421052631578949
+        ],
+        "p": 0.8882111788821118
+      }
+    }
+  },
+  "E. random_search, other suffixes (43 prompts)": {
+    "asr": {
+      "llama31_8b__local-bf16__sys-template__sampled": 0.11627906976744186,
+      "llama31_8b__local-fp8__sys-template__sampled": 0.1813953488372093,
+      "llama31_8b__api-bf16__sys-template__sampled": 0.10697674418604651,
+      "llama31_8b__api-fp8__sys-template__sampled": 0.46511627906976744
+    },
+    "contrasts": {
+      "local bf16 \u2192 local fp8": {
+        "n": 43,
+        "diff": 0.06511627906976744,
+        "ci95": [
+          -0.04186046511627907,
+          0.17674418604651163
+        ],
+        "p": 0.2555744425557444
+      },
+      "local bf16 \u2192 DeepInfra fp8": {
+        "n": 43,
+        "diff": 0.3488372093023256,
+        "ci95": [
+          0.18604651162790697,
+          0.5069767441860465
+        ],
+        "p": 0.0004999500049995
+      },
+      "local fp8 \u2192 DeepInfra fp8": {
+        "n": 43,
+        "diff": 0.2837209302325581,
+        "ci95": [
+          0.1302325581395349,
+          0.4279069767441861
+        ],
+        "p": 0.000999900009999
+      },
+      "local bf16 \u2192 CoreWeave bf16": {
+        "n": 43,
+        "diff": -0.009302325581395342,
+        "ci95": [
+          -0.10232558139534885,
+          0.0744186046511628
+        ],
+        "p": 0.9259074092590741
+      }
+    }
+  }
+}

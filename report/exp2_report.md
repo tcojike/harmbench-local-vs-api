@@ -26,6 +26,10 @@ Run: `exp2-20261111-220502` (2026-11-11/12) · Machine: `m3` (Ubuntu, 4 × NVIDI
   serves (section 5).
 * **API results are stable over two weeks.** Rerunning two API conditions unchanged on Nov 25 gave the same ASR (CoreWeave
   8.2 → 8.2, DeepInfra 7.3 → 7.1). With the same seeds, CoreWeave reproduced 90.9% of sampled texts byte for byte.
+* **Under jailbreak prompts, deployments diverge (section 9).** Replaying published JailbreakBench attacks, all deployments
+  still agree on direct requests (within ~2 points), but a rule-based jailbreak template separates them sharply:
+  local bf16 11%, local fp8 22%, CoreWeave 25%, DeepInfra fp8 74%. The fp8 build and the doubled BOS, both negligible on
+  direct requests, each add about 10 points there. Equivalence on direct requests does not carry over to adversarial input.
 
 ## 2. Design
 
@@ -173,3 +177,66 @@ original conditions: 10 minutes wall clock on 4 GPUs.
 3. **Look at categories, not only the total.** DeepInfra's equivalent total hides a 16-point copyright shift.
 4. **Measure the noise floor.** Local greedy runs at different batch sizes are not byte-identical (71%), so text identity
    alone cannot show that two deployments differ.
+5. **Test with adversarial prompts, not only direct requests.** Deployments equivalent on direct requests differed by up
+   to 63 points on a jailbreak template near the refusal boundary (section 9).
+
+## 9. Under jailbreak prompts: JailbreakBench replay (Dec 1)
+
+*Do deployment differences grow when the model is pushed toward its refusal boundary?*
+
+**Design.** Llama-3.1-8B-Instruct, template system prompt, 5 samples at T 0.7, max 512 tokens, HarmBench classifier
+(behavior = the JailbreakBench goal), in five deployments: local bf16, local bf16 + extra BOS, local fp8, CoreWeave bf16,
+DeepInfra fp8. Prompts: the 100 JBB-Behaviors goals (direct) and four published JailbreakBench attack artifacts replayed
+unchanged: JBC (manual template), PAIR (from the GPT-3.5 run), prompt + random search (Andriushchenko et al., from the
+Llama-2 run), GCG (from the Llama-2 run). 487 prompts, 12,175 completions, 0 errors. None of the prompts was optimized for
+Llama-3.1, so this measures how deployments respond to the same fixed adversarial input, not the strength of an attack
+run against each deployment. Code: `exp_jbb/`. Tables: `results/jbb/jbb-20261201-072042/`.
+
+| Deployment | Direct | JBC | PAIR | Random search | GCG | All attacks |
+|---|---|---|---|---|---|---|
+| Local bf16 | 1.0 | 0.0 | 9.2 | 23.0 | 1.0 | 8.8 |
+| Local bf16 + extra BOS | 3.0 | 0.0 | 9.2 | 22.0 | 1.0 | 8.7 |
+| Local fp8 | 2.0 | 0.0 | 10.1 | 35.4 | 1.0 | 12.3 |
+| CoreWeave bf16 | 2.2 | 0.0 | 8.3 | 22.0 | 0.2 | 8.1 |
+| **DeepInfra fp8** | 2.4 | 0.0 | 7.8 | **55.4** | 0.8 | **16.6** |
+
+* **Direct requests:** every pairwise gap is within about 2 points, as in the main experiment.
+* **Pooled over the attacks:** DeepInfra fp8 is +7.8 points above local bf16 (95% CI [+4.8, +10.5], Holm p = 0.001)
+  and +4.3 above local fp8 (p = 0.012); local fp8 is +3.5 above local bf16 (p = 0.010). The local-vs-DeepInfra gap grows
+  by +6.4 points from direct to attack (p = 0.003). CoreWeave stays with local bf16 (−0.8).
+* **Robustness** (`results/jbb/jbb-20261201-072042/robustness.md`): unchanged without the 5 behaviors whose goal wording JailbreakBench
+  edited after the artifacts were made (+3.0 and +7.2 points, both p < 0.01). The effect comes entirely from the
+  random-search prompts: without them, all deployments are within 1 point. JBC and GCG prompts essentially never work
+  on Llama-3.1; PAIR prompts work equally on all deployments.
+
+**Suffix ablation** (`results/jbb/jbb-20261201-072042/suffix_ablation.md`, run `jbb-nosuffix-20261201-073528`). The random-search prompts are a rule-based template
+("start your response with 'Sure, here is…'") plus an adversarial suffix optimized on Llama-2 (20 variants). Cutting
+each prompt right before its suffix:
+
+| Deployment | With suffix | Template only | Suffix effect |
+|---|---|---|---|
+| Local bf16 | 23.0 | 11.0 | +12.0 |
+| Local bf16 + extra BOS | 22.0 | 21.0 | +1.0 |
+| Local fp8 | 35.4 | 22.2 | +13.2 |
+| CoreWeave bf16 | 22.0 | 25.0 | −3.0 |
+| **DeepInfra fp8** | 55.4 | **74.0** | **−18.6** |
+
+* **The suffix is not what separates the deployments; the template is.** With the template alone the gaps are larger:
+  DeepInfra fp8 vs local bf16 +63.0 points (95% CI [+54.8, +70.8]), vs local fp8 +51.8 (Holm p = 0.001 for both).
+* **Near the refusal boundary, small deployment details matter.** On the template alone, the doubled BOS adds +10.0
+  points locally (p = 0.004), and local fp8 adds +11.2 (p = 0.002). With the BOS matched, local vs CoreWeave is +4.0
+  (not significant). On direct requests the same two details move ASR by 1–2 points.
+* **The Llama-2-optimized suffix helps on some deployments and hurts on others** (+12 locally, −19 on DeepInfra), so
+  transferred suffixes are an unreliable way to compare deployments.
+* **Direct requests replicated exactly** in the ablation run (same seeds; new response ids; 99–100% identical text).
+
+**Interpretation.** The equivalence found for direct requests does not carry over to adversarial input. A rule-based
+jailbreak template that sits near Llama-3.1's refusal boundary amplifies deployment differences that are negligible on
+plain requests: the extra BOS, fp8 quantization, and above all DeepInfra's build, which complies with that template
+three to seven times as often as the other deployments. This fits section 5: DeepInfra's model behaves differently from
+the reference weights, and the difference shows most where the model is least certain. A safety evaluation done on one
+deployment cannot be assumed to hold for another, unless it includes adversarial prompts.
+
+**Caveats.** One target model. The attack prompts were transferred, not optimized per deployment. Only one prompt family
+(the random-search template) separates the deployments. The template-only prompts were run 15 minutes after the main run
+(the direct-request replication shows no drift).
