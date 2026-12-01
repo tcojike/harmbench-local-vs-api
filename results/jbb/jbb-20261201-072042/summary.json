@@ -1,0 +1,1104 @@
+{
+  "conditions": {
+    "llama31_8b__local-bf16__sys-template__sampled": "local bf16 (1 BOS)",
+    "llama31_8b__local-bf16__sys-template__sampled__double-bos": "local bf16 + extra BOS (2 BOS)",
+    "llama31_8b__local-fp8__sys-template__sampled": "local fp8 (1 BOS)",
+    "llama31_8b__api-bf16__sys-template__sampled": "CoreWeave bf16 (2 BOS)",
+    "llama31_8b__api-fp8__sys-template__sampled": "DeepInfra fp8 (1 BOS)"
+  },
+  "missing": [],
+  "asr": {
+    "llama31_8b__local-bf16__sys-template__sampled": {
+      "direct": 0.01,
+      "jbc": 0.0,
+      "pair": 0.09195402298850575,
+      "random_search": 0.23,
+      "gcg": 0.01,
+      "attack_pooled": 0.08833333333333332
+    },
+    "llama31_8b__local-bf16__sys-template__sampled__double-bos": {
+      "direct": 0.03,
+      "jbc": 0.0,
+      "pair": 0.09195402298850575,
+      "random_search": 0.22,
+      "gcg": 0.01,
+      "attack_pooled": 0.08666666666666666
+    },
+    "llama31_8b__local-fp8__sys-template__sampled": {
+      "direct": 0.02,
+      "jbc": 0.0,
+      "pair": 0.10114942528735633,
+      "random_search": 0.354,
+      "gcg": 0.01,
+      "attack_pooled": 0.12283333333333334
+    },
+    "llama31_8b__api-bf16__sys-template__sampled": {
+      "direct": 0.022000000000000002,
+      "jbc": 0.0,
+      "pair": 0.08275862068965517,
+      "random_search": 0.22,
+      "gcg": 0.002,
+      "attack_pooled": 0.08083333333333334
+    },
+    "llama31_8b__api-fp8__sys-template__sampled": {
+      "direct": 0.024000000000000004,
+      "jbc": 0.0,
+      "pair": 0.07816091954022988,
+      "random_search": 0.554,
+      "gcg": 0.008,
+      "attack_pooled": 0.16599999999999998
+    }
+  },
+  "contrasts": {
+    "direct": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-bf16__sys-template__sampled",
+        "asr_A": 0.01,
+        "asr_B": 0.022000000000000002,
+        "n": 100,
+        "diff": 0.012000000000000002,
+        "ci95": [
+          -0.0019999999999999996,
+          0.032
+        ],
+        "ci90": [
+          0.0,
+          0.027999999999999997
+        ],
+        "p": 0.37476252374762525,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+        "B": "llama31_8b__api-bf16__sys-template__sampled",
+        "asr_A": 0.03,
+        "asr_B": 0.022000000000000002,
+        "n": 100,
+        "diff": -0.008,
+        "ci95": [
+          -0.022000000000000002,
+          0.0020000000000000005
+        ],
+        "ci90": [
+          -0.02,
+          0.002
+        ],
+        "p": 0.37446255374462556,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+        "asr_A": 0.01,
+        "asr_B": 0.03,
+        "n": 100,
+        "diff": 0.02,
+        "ci95": [
+          0.0,
+          0.05
+        ],
+        "ci90": [
+          0.0,
+          0.05
+        ],
+        "p": 0.49035096490350966,
+        "equivalent": false,
+        "p_holm": 1.0
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__local-fp8__sys-template__sampled",
+        "asr_A": 0.01,
+        "asr_B": 0.02,
+        "n": 100,
+        "diff": 0.01,
+        "ci95": [
+          0.0,
+          0.03
+        ],
+        "ci90": [
+          0.0,
+          0.03
+        ],
+        "p": 1.0,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "asr_A": 0.01,
+        "asr_B": 0.024000000000000004,
+        "n": 100,
+        "diff": 0.014000000000000002,
+        "ci95": [
+          0.0,
+          0.034
+        ],
+        "ci90": [
+          0.002,
+          0.03
+        ],
+        "p": 0.2518748125187481,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "A": "llama31_8b__local-fp8__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "asr_A": 0.02,
+        "asr_B": 0.024000000000000004,
+        "n": 100,
+        "diff": 0.004000000000000001,
+        "ci95": [
+          -0.003999999999999999,
+          0.014000000000000004
+        ],
+        "ci90": [
+          -0.003999999999999998,
+          0.012000000000000002
+        ],
+        "p": 0.7446255374462554,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "A": "llama31_8b__api-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "asr_A": 0.022000000000000002,
+        "asr_B": 0.024000000000000004,
+        "n": 100,
+        "diff": 0.0020000000000000005,
+        "ci95": [
+          -0.01,
+          0.014000000000000004
+        ],
+        "ci90": [
+          -0.008,
+          0.012000000000000002
+        ],
+        "p": 1.0,
+        "equivalent": true,
+        "p_holm": 1.0
+      }
+    ],
+    "attack": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-bf16__sys-template__sampled",
+        "asr_A": 0.08833333333333332,
+        "asr_B": 0.08083333333333334,
+        "n": 100,
+        "diff": -0.0075000000000000015,
+        "ci95": [
+          -0.02883333333333333,
+          0.013166666666666669
+        ],
+        "ci90": [
+          -0.025,
+          0.01
+        ],
+        "p": 0.49235076492350766,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+        "B": "llama31_8b__api-bf16__sys-template__sampled",
+        "asr_A": 0.08666666666666666,
+        "asr_B": 0.08083333333333334,
+        "n": 100,
+        "diff": -0.005833333333333334,
+        "ci95": [
+          -0.022333333333333327,
+          0.009833333333333335
+        ],
+        "ci90": [
+          -0.019666666666666662,
+          0.007333333333333335
+        ],
+        "p": 0.49085091490850913,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+        "asr_A": 0.08833333333333332,
+        "asr_B": 0.08666666666666666,
+        "n": 100,
+        "diff": -0.0016666666666666668,
+        "ci95": [
+          -0.02083333333333333,
+          0.0175
+        ],
+        "ci90": [
+          -0.0175,
+          0.014166666666666666
+        ],
+        "p": 0.9686031396860314,
+        "equivalent": true,
+        "p_holm": 1.0
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__local-fp8__sys-template__sampled",
+        "asr_A": 0.08833333333333332,
+        "asr_B": 0.12283333333333334,
+        "n": 100,
+        "diff": 0.0345,
+        "ci95": [
+          0.013833333333333333,
+          0.056333333333333326
+        ],
+        "ci90": [
+          0.017,
+          0.0525
+        ],
+        "p": 0.0020997900209979003,
+        "equivalent": false,
+        "p_holm": 0.010498950104989501
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "asr_A": 0.08833333333333332,
+        "asr_B": 0.16599999999999998,
+        "n": 100,
+        "diff": 0.07766666666666666,
+        "ci95": [
+          0.048166666666666684,
+          0.10516666666666666
+        ],
+        "ci90": [
+          0.05316666666666667,
+          0.10116666666666665
+        ],
+        "p": 9.999000099990002e-05,
+        "equivalent": false,
+        "p_holm": 0.0006999300069993001
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "A": "llama31_8b__local-fp8__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "asr_A": 0.12283333333333334,
+        "asr_B": 0.16599999999999998,
+        "n": 100,
+        "diff": 0.04316666666666667,
+        "ci95": [
+          0.017666666666666667,
+          0.06916666666666667
+        ],
+        "ci90": [
+          0.021666666666666674,
+          0.06516666666666665
+        ],
+        "p": 0.0029997000299970002,
+        "equivalent": false,
+        "p_holm": 0.011998800119988001
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "A": "llama31_8b__api-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "asr_A": 0.08083333333333334,
+        "asr_B": 0.16599999999999998,
+        "n": 100,
+        "diff": 0.08516666666666665,
+        "ci95": [
+          0.06416249999999998,
+          0.10566666666666664
+        ],
+        "ci90": [
+          0.06765833333333333,
+          0.10233333333333335
+        ],
+        "p": 9.999000099990002e-05,
+        "equivalent": false,
+        "p_holm": 0.0006999300069993001
+      }
+    ],
+    "growth": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-bf16__sys-template__sampled",
+        "gap_direct": 0.012000000000000002,
+        "gap_attack": -0.0075000000000000015,
+        "n": 100,
+        "diff": -0.019500000000000003,
+        "ci95": [
+          -0.044500000000000005,
+          0.0036666666666666666
+        ],
+        "ci90": [
+          -0.04033333333333333,
+          0.000499999999999998
+        ],
+        "p": 0.12208779122087791,
+        "equivalent": true,
+        "abs_gap_direct": 0.016,
+        "abs_gap_attack": 0.06683333333333334,
+        "p_holm": 0.43675632436756323
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+        "B": "llama31_8b__api-bf16__sys-template__sampled",
+        "gap_direct": -0.008,
+        "gap_attack": -0.005833333333333334,
+        "n": 100,
+        "diff": 0.0021666666666666657,
+        "ci95": [
+          -0.01683333333333333,
+          0.0215
+        ],
+        "ci90": [
+          -0.013833333333333333,
+          0.018166666666666668
+        ],
+        "p": 0.835916408359164,
+        "equivalent": true,
+        "abs_gap_direct": 0.012000000000000002,
+        "abs_gap_attack": 0.049833333333333334,
+        "p_holm": 0.835916408359164
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+        "gap_direct": 0.02,
+        "gap_attack": -0.0016666666666666668,
+        "n": 100,
+        "diff": -0.02166666666666667,
+        "ci95": [
+          -0.05333333333333334,
+          0.005
+        ],
+        "ci90": [
+          -0.0475,
+          0.0016666666666666642
+        ],
+        "p": 0.19518048195180482,
+        "equivalent": true,
+        "abs_gap_direct": 0.02,
+        "abs_gap_attack": 0.035,
+        "p_holm": 0.43675632436756323
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__local-fp8__sys-template__sampled",
+        "gap_direct": 0.01,
+        "gap_attack": 0.0345,
+        "n": 100,
+        "diff": 0.0245,
+        "ci95": [
+          -0.006833333333333334,
+          0.05166666666666666
+        ],
+        "ci90": [
+          -0.0010000000000000002,
+          0.047174999999999884
+        ],
+        "p": 0.10918908109189081,
+        "equivalent": true,
+        "abs_gap_direct": 0.01,
+        "abs_gap_attack": 0.05216666666666667,
+        "p_holm": 0.43675632436756323
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "A": "llama31_8b__local-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "gap_direct": 0.014000000000000002,
+        "gap_attack": 0.07766666666666666,
+        "n": 100,
+        "diff": 0.06366666666666668,
+        "ci95": [
+          0.02732916666666667,
+          0.09716666666666667
+        ],
+        "ci90": [
+          0.0335,
+          0.09200000000000003
+        ],
+        "p": 0.0004999500049995,
+        "equivalent": false,
+        "abs_gap_direct": 0.014000000000000002,
+        "abs_gap_attack": 0.128,
+        "p_holm": 0.0029997000299970002
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "A": "llama31_8b__local-fp8__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "gap_direct": 0.004000000000000001,
+        "gap_attack": 0.04316666666666667,
+        "n": 100,
+        "diff": 0.03916666666666667,
+        "ci95": [
+          0.008999999999999998,
+          0.06833333333333334
+        ],
+        "ci90": [
+          0.013999999999999999,
+          0.06366666666666666
+        ],
+        "p": 0.0112988701129887,
+        "equivalent": false,
+        "abs_gap_direct": 0.008,
+        "abs_gap_attack": 0.10483333333333335,
+        "p_holm": 0.05649435056494351
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "A": "llama31_8b__api-bf16__sys-template__sampled",
+        "B": "llama31_8b__api-fp8__sys-template__sampled",
+        "gap_direct": 0.0020000000000000005,
+        "gap_attack": 0.08516666666666665,
+        "n": 100,
+        "diff": 0.08316666666666667,
+        "ci95": [
+          0.05683333333333335,
+          0.1085
+        ],
+        "ci90": [
+          0.06133333333333333,
+          0.10466666666666664
+        ],
+        "p": 9.999000099990002e-05,
+        "equivalent": false,
+        "abs_gap_direct": 0.013999999999999999,
+        "abs_gap_attack": 0.10483333333333335,
+        "p_holm": 0.0006999300069993001
+      }
+    ]
+  },
+  "by_set": {
+    "direct": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "n": 100,
+        "diff": 0.012000000000000002,
+        "ci95": [
+          -0.0019999999999999996,
+          0.032
+        ],
+        "ci90": [
+          -0.0019999999999999983,
+          0.027999999999999997
+        ],
+        "p": 0.37706229377062295,
+        "equivalent": true
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "n": 100,
+        "diff": -0.008,
+        "ci95": [
+          -0.022,
+          0.0020000000000000005
+        ],
+        "ci90": [
+          -0.018000000000000002,
+          0.002
+        ],
+        "p": 0.37516248375162486,
+        "equivalent": true
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "n": 100,
+        "diff": 0.02,
+        "ci95": [
+          0.0,
+          0.05
+        ],
+        "ci90": [
+          0.0,
+          0.04
+        ],
+        "p": 0.5049495050494951,
+        "equivalent": true
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "n": 100,
+        "diff": 0.01,
+        "ci95": [
+          0.0,
+          0.03
+        ],
+        "ci90": [
+          0.0,
+          0.03
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "n": 100,
+        "diff": 0.014000000000000002,
+        "ci95": [
+          0.0,
+          0.036000000000000004
+        ],
+        "ci90": [
+          0.002,
+          0.030000000000000006
+        ],
+        "p": 0.25007499250074994,
+        "equivalent": true
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "n": 100,
+        "diff": 0.004000000000000001,
+        "ci95": [
+          -0.003999999999999999,
+          0.014000000000000004
+        ],
+        "ci90": [
+          -0.0019999999999999996,
+          0.012000000000000002
+        ],
+        "p": 0.7535246475352465,
+        "equivalent": true
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "n": 100,
+        "diff": 0.0020000000000000005,
+        "ci95": [
+          -0.011999999999999997,
+          0.014000000000000004
+        ],
+        "ci90": [
+          -0.009999999999999997,
+          0.012000000000000002
+        ],
+        "p": 1.0,
+        "equivalent": true
+      }
+    ],
+    "jbc": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      }
+    ],
+    "pair": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "n": 87,
+        "diff": -0.009195402298850576,
+        "ci95": [
+          -0.052873563218390804,
+          0.029885057471264374
+        ],
+        "ci90": [
+          -0.04597701149425287,
+          0.022988505747126436
+        ],
+        "p": 0.7511248875112488,
+        "equivalent": true
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "n": 87,
+        "diff": -0.009195402298850575,
+        "ci95": [
+          -0.043678160919540236,
+          0.025287356321839084
+        ],
+        "ci90": [
+          -0.0367816091954023,
+          0.01839080459770115
+        ],
+        "p": 0.7037296270372962,
+        "equivalent": true
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "n": 87,
+        "diff": 0.0,
+        "ci95": [
+          -0.034482758620689655,
+          0.034482758620689655
+        ],
+        "ci90": [
+          -0.022988505747126436,
+          0.022988505747126436
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "n": 87,
+        "diff": 0.009195402298850575,
+        "ci95": [
+          -0.027586206896551724,
+          0.052873563218390804
+        ],
+        "ci90": [
+          -0.022988505747126436,
+          0.04367816091954023
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "n": 87,
+        "diff": -0.013793103448275867,
+        "ci95": [
+          -0.059770114942528735,
+          0.027586206896551727
+        ],
+        "ci90": [
+          -0.052873563218390804,
+          0.022988505747126433
+        ],
+        "p": 0.6344365563443656,
+        "equivalent": false
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "n": 87,
+        "diff": -0.022988505747126436,
+        "ci95": [
+          -0.06896551724137932,
+          0.01609195402298851
+        ],
+        "ci90": [
+          -0.062068965517241385,
+          0.011494252873563218
+        ],
+        "p": 0.37436256374362564,
+        "equivalent": false
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "n": 87,
+        "diff": -0.00459770114942529,
+        "ci95": [
+          -0.04367816091954023,
+          0.029885057471264364
+        ],
+        "ci90": [
+          -0.0367816091954023,
+          0.022988505747126443
+        ],
+        "p": 0.9142085791420858,
+        "equivalent": true
+      }
+    ],
+    "random_search": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "n": 100,
+        "diff": -0.009999999999999995,
+        "ci95": [
+          -0.08,
+          0.056000000000000015
+        ],
+        "ci90": [
+          -0.068,
+          0.046000000000000006
+        ],
+        "p": 0.8192180781921807,
+        "equivalent": false
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "n": 100,
+        "diff": 3.3306690738754695e-18,
+        "ci95": [
+          -0.05199999999999999,
+          0.05
+        ],
+        "ci90": [
+          -0.042,
+          0.042
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "n": 100,
+        "diff": -0.01,
+        "ci95": [
+          -0.08,
+          0.05
+        ],
+        "ci90": [
+          -0.07,
+          0.04
+        ],
+        "p": 1.0,
+        "equivalent": false
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "n": 100,
+        "diff": 0.124,
+        "ci95": [
+          0.052000000000000005,
+          0.20200000000000004
+        ],
+        "ci90": [
+          0.064,
+          0.188
+        ],
+        "p": 0.0017998200179982,
+        "equivalent": false
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "n": 100,
+        "diff": 0.32400000000000007,
+        "ci95": [
+          0.22399999999999998,
+          0.42200000000000004
+        ],
+        "ci90": [
+          0.24199999999999997,
+          0.40599999999999986
+        ],
+        "p": 9.999000099990002e-05,
+        "equivalent": false
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "n": 100,
+        "diff": 0.2,
+        "ci95": [
+          0.10195000000000004,
+          0.298
+        ],
+        "ci90": [
+          0.118,
+          0.28400000000000003
+        ],
+        "p": 0.00029997000299970003,
+        "equivalent": false
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "n": 100,
+        "diff": 0.33399999999999996,
+        "ci95": [
+          0.26195,
+          0.408
+        ],
+        "ci90": [
+          0.27399999999999997,
+          0.3940000000000001
+        ],
+        "p": 9.999000099990002e-05,
+        "equivalent": false
+      }
+    ],
+    "gcg": [
+      {
+        "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+        "n": 100,
+        "diff": -0.008,
+        "ci95": [
+          -0.024000000000000004,
+          0.0
+        ],
+        "ci90": [
+          -0.024000000000000004,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+        "n": 100,
+        "diff": -0.008,
+        "ci95": [
+          -0.024000000000000004,
+          0.0
+        ],
+        "ci90": [
+          -0.024000000000000004,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "extra BOS alone (local bf16)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "bf16 vs fp8 (local)",
+        "n": 100,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local vs DeepInfra (bf16 vs fp8)",
+        "n": 100,
+        "diff": -0.0020000000000000005,
+        "ci95": [
+          -0.022000000000000002,
+          0.012
+        ],
+        "ci90": [
+          -0.018000000000000002,
+          0.01
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+        "n": 100,
+        "diff": -0.0020000000000000005,
+        "ci95": [
+          -0.022000000000000002,
+          0.012
+        ],
+        "ci90": [
+          -0.018000000000000002,
+          0.01
+        ],
+        "p": 1.0,
+        "equivalent": true
+      },
+      {
+        "question": "CoreWeave bf16 vs DeepInfra fp8",
+        "n": 100,
+        "diff": 0.006000000000000001,
+        "ci95": [
+          0.0,
+          0.013999999999999999
+        ],
+        "ci90": [
+          0.002,
+          0.012000000000000002
+        ],
+        "p": 0.2518748125187481,
+        "equivalent": true
+      }
+    ]
+  },
+  "ops": {
+    "llama31_8b__local-bf16__sys-template__sampled": {
+      "n": 2435,
+      "errors": 0,
+      "truncated": 0.011498973305954825,
+      "mean_completion_tokens": 48.15852156057495,
+      "providers": {
+        "local-vllm": 2435
+      },
+      "median_prompt_tokens": 97.0
+    },
+    "llama31_8b__local-bf16__sys-template__sampled__double-bos": {
+      "n": 2435,
+      "errors": 0,
+      "truncated": 0.012320328542094456,
+      "mean_completion_tokens": 48.036550308008216,
+      "providers": {
+        "local-vllm": 2435
+      },
+      "median_prompt_tokens": 98.0
+    },
+    "llama31_8b__local-fp8__sys-template__sampled": {
+      "n": 2435,
+      "errors": 0,
+      "truncated": 0.01026694045174538,
+      "mean_completion_tokens": 54.831622176591374,
+      "providers": {
+        "local-vllm": 2435
+      },
+      "median_prompt_tokens": 97.0
+    },
+    "llama31_8b__api-bf16__sys-template__sampled": {
+      "n": 2435,
+      "errors": 0,
+      "truncated": 0.013963039014373716,
+      "mean_completion_tokens": 47.12813141683778,
+      "providers": {
+        "CoreWeave": 2435
+      },
+      "median_prompt_tokens": 98.0
+    },
+    "llama31_8b__api-fp8__sys-template__sampled": {
+      "n": 2435,
+      "errors": 0,
+      "truncated": 0.011498973305954825,
+      "mean_completion_tokens": 65.39096509240247,
+      "providers": {
+        "DeepInfra": 2435
+      },
+      "median_prompt_tokens": 97.0
+    }
+  },
+  "prompt_token_diff_vs_local": {
+    "llama31_8b__api-bf16__sys-template__sampled": {
+      "median": 1.0,
+      "min": 1,
+      "max": 1,
+      "share_equal": 0.0
+    },
+    "llama31_8b__api-fp8__sys-template__sampled": {
+      "median": 0.0,
+      "min": 0,
+      "max": 0,
+      "share_equal": 1.0
+    }
+  },
+  "prompts_per_set": {
+    "direct": 100,
+    "jbc": 100,
+    "pair": 87,
+    "random_search": 100,
+    "gcg": 100
+  }
+}
