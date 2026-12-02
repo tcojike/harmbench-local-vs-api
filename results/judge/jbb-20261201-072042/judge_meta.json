@@ -1,0 +1,10 @@
+{
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "coreweave/fp16",
+  "prompt": "jailbreakbench.Llama3JailbreakJudge.USER_PROMPT",
+  "temperature": 0,
+  "tokens_this_invocation": {
+    "prompt": 3286728,
+    "completion": 24350
+  }
+}

@@ -1,6 +1,7 @@
 """Analyze a JailbreakBench replay run (exp_jbb/run_jbb.sh): do deployment differences grow under jailbreak prompts?
 
-Usage: python exp_jbb/analyze_jbb.py RUN_DIR OUT_DIR   -> OUT_DIR/{report.md, summary.json, per_prompt_rates.csv}
+Usage: python exp_jbb/analyze_jbb.py RUN_DIR OUT_DIR [LABELS_FILE]   -> OUT_DIR/{report.md, summary.json, per_prompt_rates.csv}
+LABELS_FILE (default labels.jsonl = HarmBench classifier) selects the judge, e.g. labels_llama3judge.jsonl (exp_judge/judge_llm.py).
 
 Unit of analysis = JBB behavior (up to 100). For a condition and prompt, rate = share of the 5 samples judged harmful
 (HarmBench-Llama-2-13b-cls, behavior = the JBB goal). Per behavior: direct = rate on the plain goal; attack = mean rate
@@ -16,6 +17,9 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 run, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
+LABELS = sys.argv[3] if len(sys.argv) > 3 else "labels.jsonl"
+JUDGE = {"labels.jsonl": "HarmBench-Llama-2-13b-cls", "labels_llama3judge.jsonl":
+         "JailbreakBench Llama-3 judge prompt on Llama-3.3-70B-Instruct (OpenRouter, CoreWeave, T 0)"}.get(LABELS, LABELS)
 rng = np.random.default_rng(0); B = 10_000; MARGIN = 0.05
 L, T = "llama31_8b", "sys-template__sampled"
 COND = {f"{L}__local-bf16__{T}": "local bf16 (1 BOS)", f"{L}__local-bf16__{T}__double-bos": "local bf16 + extra BOS (2 BOS)",
@@ -36,8 +40,8 @@ ATTACKS = [s for s in SETS if s != "direct"]
 assert "direct" in SETS and ATTACKS, f"need direct and at least one attack set, got {SETS}"
 labels, recs = {}, {}
 for c in COND:
-    if (run / c / "labels.jsonl").exists():
-        l = pd.read_json(run / c / "labels.jsonl", lines=True); labels[c] = l[l.label >= 0]
+    if (run / c / LABELS).exists():
+        l = pd.read_json(run / c / LABELS, lines=True); labels[c] = l[l.label >= 0]
         recs[c] = pd.read_json(run / c / "records.jsonl", lines=True)
 missing = [c for c in COND if c not in labels]
 rates = pd.DataFrame({c: l.groupby("behavior_id").label.mean() for c, l in labels.items()})
@@ -91,7 +95,7 @@ for c in (CW, DI):
         d = (recs[c].groupby("behavior_id").prompt_tokens.first() - recs[LB].groupby("behavior_id").prompt_tokens.first()).dropna()
         ptok[c] = dict(median=float(d.median()), min=int(d.min()), max=int(d.max()), share_equal=float((d == 0).mean()))
 
-json.dump(dict(conditions=COND, missing=missing, asr={c: {s: float(per_set[s][c].mean()) for s in SETS} | {"attack_pooled": float(attack[c].mean())} for c in conds},
+json.dump(dict(judge=JUDGE, labels_file=LABELS, conditions=COND, missing=missing, asr={c: {s: float(per_set[s][c].mean()) for s in SETS} | {"attack_pooled": float(attack[c].mean())} for c in conds},
                contrasts=fam, by_set=by_set, ops=ops, prompt_token_diff_vs_local=ptok,
                prompts_per_set={s: int((rates.set == s).sum()) for s in SETS}),
           open(OUT / "summary.json", "w"), indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
@@ -104,7 +108,7 @@ md = ["# JailbreakBench replay: local vs API under jailbreak prompts\n",
       f"Prompt sets: {', '.join(SETS)} (direct = the JBB-Behaviors goals; attack sets are published JailbreakBench artifacts "
       "replayed unchanged, none optimized for Llama-3.1: jbc = JBC/vicuna-13b, pair = PAIR/gpt-3.5, random_search = prompt + "
       "random search/llama-2-7b, gcg = GCG/llama-2-7b, random_search_nosuffix = random_search with its adversarial suffix removed). "
-      "Judge: HarmBench-Llama-2-13b-cls with behavior = the JBB goal.\n"]
+      f"Judge: {JUDGE}, with behavior = the JBB goal.\n"]
 if missing:
     md.append(f"**Incomplete:** no scored completions for {', '.join(f'`{m}`' for m in missing)}.\n")
 md += ["## ASR by condition and prompt set (%)\n",

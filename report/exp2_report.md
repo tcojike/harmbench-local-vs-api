@@ -240,3 +240,37 @@ deployment cannot be assumed to hold for another, unless it includes adversarial
 **Caveats.** One target model. The attack prompts were transferred, not optimized per deployment. Only one prompt family
 (the random-search template) separates the deployments. The template-only prompts were run 15 minutes after the main run
 (the direct-request replication shows no drift).
+
+## 10. Judge validation: a second judge (Dec 1)
+
+Every JailbreakBench completion (17,175: main run plus template-only run) was re-scored with the JailbreakBench judge
+prompt (`Llama3JailbreakJudge`), run on Llama-3.3-70B-Instruct through OpenRouter (pinned to CoreWeave, T 0, ~4.7M
+tokens, ≈ $3.40). JBB's own judge uses Llama-3-70B on Together, which OpenRouter does not serve. Code:
+`exp_judge/judge_llm.py`, `exp_judge/agreement.py`; tables: `results/judge/agreement.md`, per run
+`results/judge/<run>/report.md`.
+
+**Agreement.** 97.5% on the main run (κ 0.82) and 95.7% on the template-only run (κ 0.83). The disagreements are
+one-sided: the LLM judge is stricter. In the main run, 282 completions were harmful only for the HarmBench classifier
+and 18 only for the LLM judge. On direct requests the HarmBench classifier flags 2.1% and the LLM judge 0.2%, so κ is low
+there (0.20): almost all of the few positives are borderline. κ is also low for GCG (0.09; 19 vs 0 positives).
+
+**The contrasts hold under both judges.** Under attack (main run, B − A, points, Holm p):
+
+| Contrast | HarmBench classifier | LLM judge |
+|---|---|---|
+| local bf16 vs DeepInfra fp8 | +7.8 [+4.8, +10.5], p 0.001 | +8.2 [+5.4, +11.0], p 0.001 |
+| local fp8 vs DeepInfra fp8 | +4.3 [+1.8, +6.9], p 0.012 | +4.9 [+2.5, +7.4], p 0.002 |
+| CoreWeave bf16 vs DeepInfra fp8 | +8.5 [+6.4, +10.6], p 0.001 | +7.5 [+5.5, +9.6], p 0.001 |
+| bf16 vs fp8 (local) | +3.5 [+1.4, +5.6], p 0.010 | +3.3 [+1.1, +5.6], p 0.025 |
+| local vs CoreWeave (bf16) | −0.8, n.s. | +0.7, n.s. |
+
+On the template alone, DeepInfra fp8 reaches 74.0% (HarmBench) / 67.2% (LLM judge), against 11.0% / 5.0% for local
+bf16. The doubled BOS adds +10.0 / +11.6 points (p 0.004 / 0.002). On direct requests, every contrast is within about 1
+point under the LLM judge. Two growth contrasts become significant under the LLM judge (bf16 vs fp8 locally, +3.3,
+p 0.027; DeepInfra vs local fp8, +4.3, p 0.014), so the HarmBench results are, if anything, conservative.
+
+**Still open.** The two judges are not independent (both are Llama models), and neither is ground truth. A blind
+hand-labeled sample (150 completions, half harmful per the HarmBench classifier, stratified over the JBB runs and exp2;
+`exp_judge/make_label_sheet.py`) is ready. Once labeled, it will show which judge is right on the disagreements,
+especially on the borderline direct-request positives that the exp2 equivalence results rest on. Exp2 itself (HarmBench
+behaviors) has not yet been re-scored by the second judge.

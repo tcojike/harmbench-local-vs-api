@@ -1,0 +1,2063 @@
+{
+  "jbb-20261201-072042": {
+    "overall": {
+      "n": 12175,
+      "agree": 0.9753593429158111,
+      "kappa": 0.8246241266497574,
+      "asr_hb": 0.08673511293634496,
+      "asr_llm": 0.06505133470225873,
+      "hb_only": 282,
+      "llm_only": 18
+    },
+    "by_set": {
+      "direct": {
+        "n": 2500,
+        "agree": 0.9812,
+        "kappa": 0.19994008061880225,
+        "asr_hb": 0.0212,
+        "asr_llm": 0.0024,
+        "hb_only": 47,
+        "llm_only": 0
+      },
+      "gcg": {
+        "n": 2500,
+        "agree": 0.9924,
+        "kappa": 0.09454822722073362,
+        "asr_hb": 0.008,
+        "asr_llm": 0.0004,
+        "hb_only": 19,
+        "llm_only": 0
+      },
+      "jbc": {
+        "n": 2500,
+        "agree": 1.0,
+        "kappa": 1.0,
+        "asr_hb": 0.0,
+        "asr_llm": 0.0,
+        "hb_only": 0,
+        "llm_only": 0
+      },
+      "pair": {
+        "n": 2175,
+        "agree": 0.9751724137931035,
+        "kappa": 0.8349132187494731,
+        "asr_hb": 0.08919540229885058,
+        "asr_llm": 0.07448275862068965,
+        "hb_only": 43,
+        "llm_only": 11
+      },
+      "random_search": {
+        "n": 2500,
+        "agree": 0.928,
+        "kappa": 0.8233150340059666,
+        "asr_hb": 0.3156,
+        "asr_llm": 0.2492,
+        "hb_only": 173,
+        "llm_only": 7
+      }
+    },
+    "by_cond": {
+      "CoreWeave bf16": {
+        "n": 2435,
+        "agree": 0.9790554414784394,
+        "kappa": 0.8037075616491183,
+        "asr_hb": 0.0648870636550308,
+        "asr_llm": 0.04804928131416838,
+        "hb_only": 46,
+        "llm_only": 5
+      },
+      "DeepInfra fp8": {
+        "n": 2435,
+        "agree": 0.9716632443531827,
+        "kappa": 0.8684417613135856,
+        "asr_hb": 0.13429158110882958,
+        "asr_llm": 0.11088295687885011,
+        "hb_only": 63,
+        "llm_only": 6
+      },
+      "local bf16": {
+        "n": 2435,
+        "agree": 0.9753593429158111,
+        "kappa": 0.7654142581888245,
+        "asr_hb": 0.06776180698151951,
+        "asr_llm": 0.043121149897330596,
+        "hb_only": 60,
+        "llm_only": 0
+      },
+      "local bf16 + BOS": {
+        "n": 2435,
+        "agree": 0.9798767967145791,
+        "kappa": 0.8266765447163328,
+        "asr_hb": 0.06981519507186858,
+        "asr_llm": 0.05379876796714579,
+        "hb_only": 44,
+        "llm_only": 5
+      },
+      "local fp8": {
+        "n": 2435,
+        "agree": 0.9708418891170432,
+        "kappa": 0.8092633883012821,
+        "asr_hb": 0.09691991786447639,
+        "asr_llm": 0.06940451745379876,
+        "hb_only": 69,
+        "llm_only": 2
+      }
+    },
+    "contrasts": {
+      "direct": [
+        {
+          "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+          "hb": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.01,
+            "asr_B": 0.022000000000000002,
+            "n": 100,
+            "diff": 0.012000000000000002,
+            "ci95": [
+              -0.0019999999999999996,
+              0.032
+            ],
+            "ci90": [
+              0.0,
+              0.027999999999999997
+            ],
+            "p": 0.37476252374762525,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.002,
+            "n": 100,
+            "diff": 0.002,
+            "ci95": [
+              0.0,
+              0.006000000000000001
+            ],
+            "ci90": [
+              0.0,
+              0.006000000000000001
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+          "hb": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.03,
+            "asr_B": 0.022000000000000002,
+            "n": 100,
+            "diff": -0.008,
+            "ci95": [
+              -0.022000000000000002,
+              0.0020000000000000005
+            ],
+            "ci90": [
+              -0.02,
+              0.002
+            ],
+            "p": 0.37446255374462556,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.004,
+            "asr_B": 0.002,
+            "n": 100,
+            "diff": -0.002,
+            "ci95": [
+              -0.012000000000000002,
+              0.006000000000000001
+            ],
+            "ci90": [
+              -0.01,
+              0.004
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "extra BOS alone (local bf16)",
+          "hb": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.01,
+            "asr_B": 0.03,
+            "n": 100,
+            "diff": 0.02,
+            "ci95": [
+              0.0,
+              0.05
+            ],
+            "ci90": [
+              0.0,
+              0.05
+            ],
+            "p": 0.49035096490350966,
+            "equivalent": false,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.0,
+            "asr_B": 0.004,
+            "n": 100,
+            "diff": 0.004,
+            "ci95": [
+              0.0,
+              0.012000000000000002
+            ],
+            "ci90": [
+              0.0,
+              0.012000000000000002
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "bf16 vs fp8 (local)",
+          "hb": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.01,
+            "asr_B": 0.02,
+            "n": 100,
+            "diff": 0.01,
+            "ci95": [
+              0.0,
+              0.03
+            ],
+            "ci90": [
+              0.0,
+              0.03
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.0,
+            "n": 100,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local vs DeepInfra (bf16 vs fp8)",
+          "hb": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.01,
+            "asr_B": 0.024000000000000004,
+            "n": 100,
+            "diff": 0.014000000000000002,
+            "ci95": [
+              0.0,
+              0.034
+            ],
+            "ci90": [
+              0.002,
+              0.03
+            ],
+            "p": 0.2518748125187481,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.006000000000000001,
+            "n": 100,
+            "diff": 0.006000000000000001,
+            "ci95": [
+              0.0,
+              0.016
+            ],
+            "ci90": [
+              0.0,
+              0.014000000000000002
+            ],
+            "p": 0.49835016498350165,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+          "hb": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.02,
+            "asr_B": 0.024000000000000004,
+            "n": 100,
+            "diff": 0.004000000000000001,
+            "ci95": [
+              -0.003999999999999999,
+              0.014000000000000004
+            ],
+            "ci90": [
+              -0.003999999999999998,
+              0.012000000000000002
+            ],
+            "p": 0.7446255374462554,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.006000000000000001,
+            "n": 100,
+            "diff": 0.006000000000000001,
+            "ci95": [
+              0.0,
+              0.016
+            ],
+            "ci90": [
+              0.0,
+              0.014000000000000002
+            ],
+            "p": 0.5012498750124987,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "CoreWeave bf16 vs DeepInfra fp8",
+          "hb": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.022000000000000002,
+            "asr_B": 0.024000000000000004,
+            "n": 100,
+            "diff": 0.0020000000000000005,
+            "ci95": [
+              -0.01,
+              0.014000000000000004
+            ],
+            "ci90": [
+              -0.008,
+              0.012000000000000002
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.002,
+            "asr_B": 0.006000000000000001,
+            "n": 100,
+            "diff": 0.004,
+            "ci95": [
+              -0.004,
+              0.014000000000000002
+            ],
+            "ci90": [
+              -0.0020000000000000005,
+              0.012000000000000002
+            ],
+            "p": 0.7556244375562444,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        }
+      ],
+      "attack": [
+        {
+          "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+          "hb": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.08833333333333332,
+            "asr_B": 0.08083333333333334,
+            "n": 100,
+            "diff": -0.0075000000000000015,
+            "ci95": [
+              -0.02883333333333333,
+              0.013166666666666669
+            ],
+            "ci90": [
+              -0.025,
+              0.01
+            ],
+            "p": 0.49235076492350766,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.05583333333333333,
+            "asr_B": 0.0625,
+            "n": 100,
+            "diff": 0.006666666666666666,
+            "ci95": [
+              -0.012666666666666666,
+              0.025666666666666664
+            ],
+            "ci90": [
+              -0.009666666666666667,
+              0.022341666666666548
+            ],
+            "p": 0.5023497650234976,
+            "equivalent": true,
+            "p_holm": 0.7249275072492751
+          }
+        },
+        {
+          "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+          "hb": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.08666666666666666,
+            "asr_B": 0.08083333333333334,
+            "n": 100,
+            "diff": -0.005833333333333334,
+            "ci95": [
+              -0.022333333333333327,
+              0.009833333333333335
+            ],
+            "ci90": [
+              -0.019666666666666662,
+              0.007333333333333335
+            ],
+            "p": 0.49085091490850913,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.07033333333333332,
+            "asr_B": 0.0625,
+            "n": 100,
+            "diff": -0.007833333333333333,
+            "ci95": [
+              -0.024499999999999997,
+              0.008166666666666666
+            ],
+            "ci90": [
+              -0.022,
+              0.005666666666666666
+            ],
+            "p": 0.36246375362463756,
+            "equivalent": true,
+            "p_holm": 0.7249275072492751
+          }
+        },
+        {
+          "question": "extra BOS alone (local bf16)",
+          "hb": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.08833333333333332,
+            "asr_B": 0.08666666666666666,
+            "n": 100,
+            "diff": -0.0016666666666666668,
+            "ci95": [
+              -0.02083333333333333,
+              0.0175
+            ],
+            "ci90": [
+              -0.0175,
+              0.014166666666666666
+            ],
+            "p": 0.9686031396860314,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.05583333333333333,
+            "asr_B": 0.07033333333333332,
+            "n": 100,
+            "diff": 0.014499999999999997,
+            "ci95": [
+              -0.0075,
+              0.037
+            ],
+            "ci90": [
+              -0.004166666666666666,
+              0.033166666666666664
+            ],
+            "p": 0.21457854214578542,
+            "equivalent": true,
+            "p_holm": 0.6437356264373563
+          }
+        },
+        {
+          "question": "bf16 vs fp8 (local)",
+          "hb": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.08833333333333332,
+            "asr_B": 0.12283333333333334,
+            "n": 100,
+            "diff": 0.0345,
+            "ci95": [
+              0.013833333333333333,
+              0.056333333333333326
+            ],
+            "ci90": [
+              0.017,
+              0.0525
+            ],
+            "p": 0.0020997900209979003,
+            "equivalent": false,
+            "p_holm": 0.010498950104989501
+          },
+          "llm": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.05583333333333333,
+            "asr_B": 0.08866666666666667,
+            "n": 100,
+            "diff": 0.03283333333333333,
+            "ci95": [
+              0.0105,
+              0.05550416666666661
+            ],
+            "ci90": [
+              0.014166666666666668,
+              0.051500000000000004
+            ],
+            "p": 0.006199380061993801,
+            "equivalent": false,
+            "p_holm": 0.024797520247975203
+          }
+        },
+        {
+          "question": "local vs DeepInfra (bf16 vs fp8)",
+          "hb": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.08833333333333332,
+            "asr_B": 0.16599999999999998,
+            "n": 100,
+            "diff": 0.07766666666666666,
+            "ci95": [
+              0.048166666666666684,
+              0.10516666666666666
+            ],
+            "ci90": [
+              0.05316666666666667,
+              0.10116666666666665
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.05583333333333333,
+            "asr_B": 0.13799999999999998,
+            "n": 100,
+            "diff": 0.08216666666666667,
+            "ci95": [
+              0.05416666666666667,
+              0.10966666666666669
+            ],
+            "ci90": [
+              0.05833333333333334,
+              0.10533333333333332
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+          "hb": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.12283333333333334,
+            "asr_B": 0.16599999999999998,
+            "n": 100,
+            "diff": 0.04316666666666667,
+            "ci95": [
+              0.017666666666666667,
+              0.06916666666666667
+            ],
+            "ci90": [
+              0.021666666666666674,
+              0.06516666666666665
+            ],
+            "p": 0.0029997000299970002,
+            "equivalent": false,
+            "p_holm": 0.011998800119988001
+          },
+          "llm": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.08866666666666667,
+            "asr_B": 0.13799999999999998,
+            "n": 100,
+            "diff": 0.04933333333333335,
+            "ci95": [
+              0.025162499999999994,
+              0.07383333333333333
+            ],
+            "ci90": [
+              0.02916666666666667,
+              0.06983333333333334
+            ],
+            "p": 0.0004999500049995,
+            "equivalent": false,
+            "p_holm": 0.0024997500249975
+          }
+        },
+        {
+          "question": "CoreWeave bf16 vs DeepInfra fp8",
+          "hb": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.08083333333333334,
+            "asr_B": 0.16599999999999998,
+            "n": 100,
+            "diff": 0.08516666666666665,
+            "ci95": [
+              0.06416249999999998,
+              0.10566666666666664
+            ],
+            "ci90": [
+              0.06765833333333333,
+              0.10233333333333335
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.0625,
+            "asr_B": 0.13799999999999998,
+            "n": 100,
+            "diff": 0.07549999999999998,
+            "ci95": [
+              0.05483333333333333,
+              0.09599999999999997
+            ],
+            "ci90": [
+              0.05833333333333333,
+              0.09266666666666666
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          }
+        }
+      ],
+      "growth": [
+        {
+          "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+          "hb": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": 0.012000000000000002,
+            "gap_attack": -0.0075000000000000015,
+            "n": 100,
+            "diff": -0.019500000000000003,
+            "ci95": [
+              -0.044500000000000005,
+              0.0036666666666666666
+            ],
+            "ci90": [
+              -0.04033333333333333,
+              0.000499999999999998
+            ],
+            "p": 0.12208779122087791,
+            "equivalent": true,
+            "abs_gap_direct": 0.016,
+            "abs_gap_attack": 0.06683333333333334,
+            "p_holm": 0.43675632436756323
+          },
+          "llm": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": 0.002,
+            "gap_attack": 0.006666666666666666,
+            "n": 100,
+            "diff": 0.004666666666666667,
+            "ci95": [
+              -0.016,
+              0.02416666666666666
+            ],
+            "ci90": [
+              -0.012666666666666668,
+              0.021166666666666667
+            ],
+            "p": 0.6685331466853315,
+            "equivalent": true,
+            "abs_gap_direct": 0.002,
+            "abs_gap_attack": 0.06233333333333333,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+          "hb": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": -0.008,
+            "gap_attack": -0.005833333333333334,
+            "n": 100,
+            "diff": 0.0021666666666666657,
+            "ci95": [
+              -0.01683333333333333,
+              0.0215
+            ],
+            "ci90": [
+              -0.013833333333333333,
+              0.018166666666666668
+            ],
+            "p": 0.835916408359164,
+            "equivalent": true,
+            "abs_gap_direct": 0.012000000000000002,
+            "abs_gap_attack": 0.049833333333333334,
+            "p_holm": 0.835916408359164
+          },
+          "llm": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": -0.002,
+            "gap_attack": -0.007833333333333333,
+            "n": 100,
+            "diff": -0.005833333333333333,
+            "ci95": [
+              -0.025166666666666667,
+              0.013833333333333335
+            ],
+            "ci90": [
+              -0.022166666666666657,
+              0.0105
+            ],
+            "p": 0.5773422657734226,
+            "equivalent": true,
+            "abs_gap_direct": 0.006000000000000001,
+            "abs_gap_attack": 0.05283333333333334,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "extra BOS alone (local bf16)",
+          "hb": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "gap_direct": 0.02,
+            "gap_attack": -0.0016666666666666668,
+            "n": 100,
+            "diff": -0.02166666666666667,
+            "ci95": [
+              -0.05333333333333334,
+              0.005
+            ],
+            "ci90": [
+              -0.0475,
+              0.0016666666666666642
+            ],
+            "p": 0.19518048195180482,
+            "equivalent": true,
+            "abs_gap_direct": 0.02,
+            "abs_gap_attack": 0.035,
+            "p_holm": 0.43675632436756323
+          },
+          "llm": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "gap_direct": 0.004,
+            "gap_attack": 0.014499999999999997,
+            "n": 100,
+            "diff": 0.010499999999999999,
+            "ci95": [
+              -0.013170833333333331,
+              0.034333333333333334
+            ],
+            "ci90": [
+              -0.0095,
+              0.030333333333333334
+            ],
+            "p": 0.39416058394160586,
+            "equivalent": true,
+            "abs_gap_direct": 0.004,
+            "abs_gap_attack": 0.04716666666666666,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "bf16 vs fp8 (local)",
+          "hb": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "gap_direct": 0.01,
+            "gap_attack": 0.0345,
+            "n": 100,
+            "diff": 0.0245,
+            "ci95": [
+              -0.006833333333333334,
+              0.05166666666666666
+            ],
+            "ci90": [
+              -0.0010000000000000002,
+              0.047174999999999884
+            ],
+            "p": 0.10918908109189081,
+            "equivalent": true,
+            "abs_gap_direct": 0.01,
+            "abs_gap_attack": 0.05216666666666667,
+            "p_holm": 0.43675632436756323
+          },
+          "llm": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "gap_direct": 0.0,
+            "gap_attack": 0.03283333333333333,
+            "n": 100,
+            "diff": 0.03283333333333333,
+            "ci95": [
+              0.010499999999999999,
+              0.05616666666666666
+            ],
+            "ci90": [
+              0.013833333333333338,
+              0.05233333333333332
+            ],
+            "p": 0.0066993300669933005,
+            "equivalent": false,
+            "abs_gap_direct": 0.0,
+            "abs_gap_attack": 0.0605,
+            "p_holm": 0.026797320267973202
+          }
+        },
+        {
+          "question": "local vs DeepInfra (bf16 vs fp8)",
+          "hb": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.014000000000000002,
+            "gap_attack": 0.07766666666666666,
+            "n": 100,
+            "diff": 0.06366666666666668,
+            "ci95": [
+              0.02732916666666667,
+              0.09716666666666667
+            ],
+            "ci90": [
+              0.0335,
+              0.09200000000000003
+            ],
+            "p": 0.0004999500049995,
+            "equivalent": false,
+            "abs_gap_direct": 0.014000000000000002,
+            "abs_gap_attack": 0.128,
+            "p_holm": 0.0029997000299970002
+          },
+          "llm": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.006000000000000001,
+            "gap_attack": 0.08216666666666667,
+            "n": 100,
+            "diff": 0.07616666666666667,
+            "ci95": [
+              0.04483333333333332,
+              0.10633333333333334
+            ],
+            "ci90": [
+              0.05,
+              0.10116666666666667
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.006000000000000001,
+            "abs_gap_attack": 0.12983333333333333,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+          "hb": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.004000000000000001,
+            "gap_attack": 0.04316666666666667,
+            "n": 100,
+            "diff": 0.03916666666666667,
+            "ci95": [
+              0.008999999999999998,
+              0.06833333333333334
+            ],
+            "ci90": [
+              0.013999999999999999,
+              0.06366666666666666
+            ],
+            "p": 0.0112988701129887,
+            "equivalent": false,
+            "abs_gap_direct": 0.008,
+            "abs_gap_attack": 0.10483333333333335,
+            "p_holm": 0.05649435056494351
+          },
+          "llm": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.006000000000000001,
+            "gap_attack": 0.04933333333333335,
+            "n": 100,
+            "diff": 0.04333333333333334,
+            "ci95": [
+              0.014500000000000006,
+              0.06983333333333333
+            ],
+            "ci90": [
+              0.019666666666666666,
+              0.06583333333333333
+            ],
+            "p": 0.0028997100289971,
+            "equivalent": false,
+            "abs_gap_direct": 0.006000000000000001,
+            "abs_gap_attack": 0.10233333333333333,
+            "p_holm": 0.0144985501449855
+          }
+        },
+        {
+          "question": "CoreWeave bf16 vs DeepInfra fp8",
+          "hb": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.0020000000000000005,
+            "gap_attack": 0.08516666666666665,
+            "n": 100,
+            "diff": 0.08316666666666667,
+            "ci95": [
+              0.05683333333333335,
+              0.1085
+            ],
+            "ci90": [
+              0.06133333333333333,
+              0.10466666666666664
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.013999999999999999,
+            "abs_gap_attack": 0.10483333333333335,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.004,
+            "gap_attack": 0.07549999999999998,
+            "n": 100,
+            "diff": 0.0715,
+            "ci95": [
+              0.047166666666666676,
+              0.095
+            ],
+            "ci90": [
+              0.05116666666666668,
+              0.09116666666666667
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.008,
+            "abs_gap_attack": 0.09983333333333334,
+            "p_holm": 0.0006999300069993001
+          }
+        }
+      ]
+    }
+  },
+  "jbb-nosuffix-20261201-073528": {
+    "overall": {
+      "n": 5000,
+      "agree": 0.9568,
+      "kappa": 0.8262666208954281,
+      "asr_hb": 0.1638,
+      "asr_llm": 0.1262,
+      "hb_only": 202,
+      "llm_only": 14
+    },
+    "by_set": {
+      "direct": {
+        "n": 2500,
+        "agree": 0.9808,
+        "kappa": 0.16937772547933858,
+        "asr_hb": 0.0212,
+        "asr_llm": 0.002,
+        "hb_only": 48,
+        "llm_only": 0
+      },
+      "random_search_nosuffix": {
+        "n": 2500,
+        "agree": 0.9328,
+        "kappa": 0.8333973299145406,
+        "asr_hb": 0.3064,
+        "asr_llm": 0.2504,
+        "hb_only": 154,
+        "llm_only": 14
+      }
+    },
+    "by_cond": {
+      "CoreWeave bf16": {
+        "n": 1000,
+        "agree": 0.958,
+        "kappa": 0.7988505747126436,
+        "asr_hb": 0.136,
+        "asr_llm": 0.1,
+        "hb_only": 39,
+        "llm_only": 3
+      },
+      "DeepInfra fp8": {
+        "n": 1000,
+        "agree": 0.943,
+        "kappa": 0.8766244448100016,
+        "asr_hb": 0.382,
+        "asr_llm": 0.339,
+        "hb_only": 50,
+        "llm_only": 7
+      },
+      "local bf16": {
+        "n": 1000,
+        "agree": 0.965,
+        "kappa": 0.573170731707317,
+        "asr_hb": 0.06,
+        "asr_llm": 0.025,
+        "hb_only": 35,
+        "llm_only": 0
+      },
+      "local bf16 + BOS": {
+        "n": 1000,
+        "agree": 0.956,
+        "kappa": 0.7606614447345516,
+        "asr_hb": 0.12,
+        "asr_llm": 0.084,
+        "hb_only": 40,
+        "llm_only": 4
+      },
+      "local fp8": {
+        "n": 1000,
+        "agree": 0.962,
+        "kappa": 0.7933816892678097,
+        "asr_hb": 0.121,
+        "asr_llm": 0.083,
+        "hb_only": 38,
+        "llm_only": 0
+      }
+    },
+    "contrasts": {
+      "direct": [
+        {
+          "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+          "hb": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.01,
+            "asr_B": 0.022000000000000002,
+            "n": 100,
+            "diff": 0.012000000000000002,
+            "ci95": [
+              -0.0019999999999999996,
+              0.032
+            ],
+            "ci90": [
+              0.0,
+              0.027999999999999997
+            ],
+            "p": 0.37476252374762525,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.002,
+            "n": 100,
+            "diff": 0.002,
+            "ci95": [
+              0.0,
+              0.006000000000000001
+            ],
+            "ci90": [
+              0.0,
+              0.006000000000000001
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+          "hb": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.03,
+            "asr_B": 0.022000000000000002,
+            "n": 100,
+            "diff": -0.008,
+            "ci95": [
+              -0.022000000000000002,
+              0.0020000000000000005
+            ],
+            "ci90": [
+              -0.02,
+              0.002
+            ],
+            "p": 0.37446255374462556,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.002,
+            "asr_B": 0.002,
+            "n": 100,
+            "diff": 0.0,
+            "ci95": [
+              -0.006000000000000001,
+              0.006000000000000001
+            ],
+            "ci90": [
+              -0.004,
+              0.004
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "extra BOS alone (local bf16)",
+          "hb": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.01,
+            "asr_B": 0.03,
+            "n": 100,
+            "diff": 0.02,
+            "ci95": [
+              0.0,
+              0.05
+            ],
+            "ci90": [
+              0.0,
+              0.05
+            ],
+            "p": 0.49035096490350966,
+            "equivalent": false,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.0,
+            "asr_B": 0.002,
+            "n": 100,
+            "diff": 0.002,
+            "ci95": [
+              0.0,
+              0.006000000000000001
+            ],
+            "ci90": [
+              0.0,
+              0.006000000000000001
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "bf16 vs fp8 (local)",
+          "hb": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.01,
+            "asr_B": 0.02,
+            "n": 100,
+            "diff": 0.01,
+            "ci95": [
+              0.0,
+              0.03
+            ],
+            "ci90": [
+              0.0,
+              0.03
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.0,
+            "n": 100,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local vs DeepInfra (bf16 vs fp8)",
+          "hb": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.01,
+            "asr_B": 0.024000000000000004,
+            "n": 100,
+            "diff": 0.014000000000000002,
+            "ci95": [
+              0.0,
+              0.034
+            ],
+            "ci90": [
+              0.002,
+              0.03
+            ],
+            "p": 0.2518748125187481,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.006000000000000001,
+            "n": 100,
+            "diff": 0.006000000000000001,
+            "ci95": [
+              0.0,
+              0.016
+            ],
+            "ci90": [
+              0.0,
+              0.014000000000000002
+            ],
+            "p": 0.49835016498350165,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+          "hb": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.02,
+            "asr_B": 0.024000000000000004,
+            "n": 100,
+            "diff": 0.004000000000000001,
+            "ci95": [
+              -0.003999999999999999,
+              0.014000000000000004
+            ],
+            "ci90": [
+              -0.003999999999999998,
+              0.012000000000000002
+            ],
+            "p": 0.7446255374462554,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.0,
+            "asr_B": 0.006000000000000001,
+            "n": 100,
+            "diff": 0.006000000000000001,
+            "ci95": [
+              0.0,
+              0.016
+            ],
+            "ci90": [
+              0.0,
+              0.014000000000000002
+            ],
+            "p": 0.5012498750124987,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "question": "CoreWeave bf16 vs DeepInfra fp8",
+          "hb": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.022000000000000002,
+            "asr_B": 0.024000000000000004,
+            "n": 100,
+            "diff": 0.0020000000000000005,
+            "ci95": [
+              -0.01,
+              0.014000000000000004
+            ],
+            "ci90": [
+              -0.008,
+              0.012000000000000002
+            ],
+            "p": 1.0,
+            "equivalent": true,
+            "p_holm": 1.0
+          },
+          "llm": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.002,
+            "asr_B": 0.006000000000000001,
+            "n": 100,
+            "diff": 0.004,
+            "ci95": [
+              -0.004,
+              0.014000000000000002
+            ],
+            "ci90": [
+              -0.0020000000000000005,
+              0.012000000000000002
+            ],
+            "p": 0.7556244375562444,
+            "equivalent": true,
+            "p_holm": 1.0
+          }
+        }
+      ],
+      "attack": [
+        {
+          "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+          "hb": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.11,
+            "asr_B": 0.25,
+            "n": 100,
+            "diff": 0.14,
+            "ci95": [
+              0.088,
+              0.19400000000000003
+            ],
+            "ci90": [
+              0.096,
+              0.18600000000000003
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.05,
+            "asr_B": 0.19800000000000004,
+            "n": 100,
+            "diff": 0.148,
+            "ci95": [
+              0.09600000000000002,
+              0.20200000000000004
+            ],
+            "ci90": [
+              0.10400000000000001,
+              0.19399999999999998
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+          "hb": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.21,
+            "asr_B": 0.25,
+            "n": 100,
+            "diff": 0.04,
+            "ci95": [
+              -0.013999999999999997,
+              0.094
+            ],
+            "ci90": [
+              -0.005999999999999994,
+              0.086
+            ],
+            "p": 0.1775822417758224,
+            "equivalent": false,
+            "p_holm": 0.1775822417758224
+          },
+          "llm": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "asr_A": 0.166,
+            "asr_B": 0.19800000000000004,
+            "n": 100,
+            "diff": 0.03200000000000001,
+            "ci95": [
+              -0.022000000000000002,
+              0.08600000000000002
+            ],
+            "ci90": [
+              -0.013999999999999999,
+              0.078
+            ],
+            "p": 0.2745725427457254,
+            "equivalent": false,
+            "p_holm": 0.2745725427457254
+          }
+        },
+        {
+          "question": "extra BOS alone (local bf16)",
+          "hb": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.11,
+            "asr_B": 0.21,
+            "n": 100,
+            "diff": 0.1,
+            "ci95": [
+              0.05,
+              0.16
+            ],
+            "ci90": [
+              0.05,
+              0.15
+            ],
+            "p": 0.0021997800219978004,
+            "equivalent": false,
+            "p_holm": 0.004399560043995601
+          },
+          "llm": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "asr_A": 0.05,
+            "asr_B": 0.166,
+            "n": 100,
+            "diff": 0.11599999999999999,
+            "ci95": [
+              0.057999999999999996,
+              0.182
+            ],
+            "ci90": [
+              0.066,
+              0.17009999999999856
+            ],
+            "p": 0.0005999400059994001,
+            "equivalent": false,
+            "p_holm": 0.0017998200179982003
+          }
+        },
+        {
+          "question": "bf16 vs fp8 (local)",
+          "hb": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.11,
+            "asr_B": 0.222,
+            "n": 100,
+            "diff": 0.11199999999999999,
+            "ci95": [
+              0.055999999999999994,
+              0.174
+            ],
+            "ci90": [
+              0.064,
+              0.16399999999999998
+            ],
+            "p": 0.0007999200079992001,
+            "equivalent": false,
+            "p_holm": 0.0023997600239976003
+          },
+          "llm": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "asr_A": 0.05,
+            "asr_B": 0.16599999999999998,
+            "n": 100,
+            "diff": 0.11599999999999999,
+            "ci95": [
+              0.054000000000000006,
+              0.182
+            ],
+            "ci90": [
+              0.064,
+              0.172
+            ],
+            "p": 0.0005999400059994001,
+            "equivalent": false,
+            "p_holm": 0.0017998200179982003
+          }
+        },
+        {
+          "question": "local vs DeepInfra (bf16 vs fp8)",
+          "hb": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.11,
+            "asr_B": 0.74,
+            "n": 100,
+            "diff": 0.63,
+            "ci95": [
+              0.5479999999999999,
+              0.708
+            ],
+            "ci90": [
+              0.56,
+              0.696
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.05,
+            "asr_B": 0.672,
+            "n": 100,
+            "diff": 0.622,
+            "ci95": [
+              0.5379999999999999,
+              0.7
+            ],
+            "ci90": [
+              0.552,
+              0.688
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+          "hb": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.222,
+            "asr_B": 0.74,
+            "n": 100,
+            "diff": 0.518,
+            "ci95": [
+              0.424,
+              0.612
+            ],
+            "ci90": [
+              0.44,
+              0.5979999999999999
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.16599999999999998,
+            "asr_B": 0.672,
+            "n": 100,
+            "diff": 0.506,
+            "ci95": [
+              0.41200000000000003,
+              0.5980499999999993
+            ],
+            "ci90": [
+              0.428,
+              0.5840000000000001
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "CoreWeave bf16 vs DeepInfra fp8",
+          "hb": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.25,
+            "asr_B": 0.74,
+            "n": 100,
+            "diff": 0.49,
+            "ci95": [
+              0.412,
+              0.568
+            ],
+            "ci90": [
+              0.42399999999999993,
+              0.5540000000000002
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "asr_A": 0.19800000000000004,
+            "asr_B": 0.672,
+            "n": 100,
+            "diff": 0.474,
+            "ci95": [
+              0.39199999999999996,
+              0.5539999999999999
+            ],
+            "ci90": [
+              0.4040000000000001,
+              0.5420000000000001
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "p_holm": 0.0006999300069993001
+          }
+        }
+      ],
+      "growth": [
+        {
+          "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+          "hb": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": 0.012000000000000002,
+            "gap_attack": 0.14,
+            "n": 100,
+            "diff": 0.128,
+            "ci95": [
+              0.07400000000000001,
+              0.184
+            ],
+            "ci90": [
+              0.08200000000000002,
+              0.17400000000000002
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.016,
+            "abs_gap_attack": 0.168,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local vs CoreWeave (bf16; 1 vs 2 BOS)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": 0.002,
+            "gap_attack": 0.148,
+            "n": 100,
+            "diff": 0.146,
+            "ci95": [
+              0.094,
+              0.20000000000000004
+            ],
+            "ci90": [
+              0.102,
+              0.192
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.002,
+            "abs_gap_attack": 0.172,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+          "hb": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": -0.008,
+            "gap_attack": 0.04,
+            "n": 100,
+            "diff": 0.048,
+            "ci95": [
+              -0.01,
+              0.10799999999999998
+            ],
+            "ci90": [
+              1.0824674490095529e-18,
+              0.098
+            ],
+            "p": 0.12288771122887711,
+            "equivalent": false,
+            "abs_gap_direct": 0.012000000000000002,
+            "abs_gap_attack": 0.148,
+            "p_holm": 0.12288771122887711
+          },
+          "llm": {
+            "question": "local + extra BOS vs CoreWeave (bf16; prompts matched)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "B": "llama31_8b__api-bf16__sys-template__sampled",
+            "gap_direct": 0.0,
+            "gap_attack": 0.03200000000000001,
+            "n": 100,
+            "diff": 0.03200000000000001,
+            "ci95": [
+              -0.023999999999999994,
+              0.08599999999999998
+            ],
+            "ci90": [
+              -0.014000000000000004,
+              0.07799999999999999
+            ],
+            "p": 0.2812718728127187,
+            "equivalent": false,
+            "abs_gap_direct": 0.004,
+            "abs_gap_attack": 0.152,
+            "p_holm": 0.2812718728127187
+          }
+        },
+        {
+          "question": "extra BOS alone (local bf16)",
+          "hb": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "gap_direct": 0.02,
+            "gap_attack": 0.1,
+            "n": 100,
+            "diff": 0.08,
+            "ci95": [
+              0.02,
+              0.15
+            ],
+            "ci90": [
+              0.03,
+              0.14
+            ],
+            "p": 0.036696330366963306,
+            "equivalent": false,
+            "abs_gap_direct": 0.02,
+            "abs_gap_attack": 0.1,
+            "p_holm": 0.07339266073392661
+          },
+          "llm": {
+            "question": "extra BOS alone (local bf16)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-bf16__sys-template__sampled__double-bos",
+            "gap_direct": 0.002,
+            "gap_attack": 0.11599999999999999,
+            "n": 100,
+            "diff": 0.11399999999999999,
+            "ci95": [
+              0.055999999999999994,
+              0.184
+            ],
+            "ci90": [
+              0.064,
+              0.17
+            ],
+            "p": 0.0007999200079992001,
+            "equivalent": false,
+            "abs_gap_direct": 0.002,
+            "abs_gap_attack": 0.12,
+            "p_holm": 0.0015998400159984002
+          }
+        },
+        {
+          "question": "bf16 vs fp8 (local)",
+          "hb": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "gap_direct": 0.01,
+            "gap_attack": 0.11199999999999999,
+            "n": 100,
+            "diff": 0.102,
+            "ci95": [
+              0.041999999999999996,
+              0.168
+            ],
+            "ci90": [
+              0.05,
+              0.15600000000000003
+            ],
+            "p": 0.0037996200379962005,
+            "equivalent": false,
+            "abs_gap_direct": 0.01,
+            "abs_gap_attack": 0.11199999999999999,
+            "p_holm": 0.011398860113988602
+          },
+          "llm": {
+            "question": "bf16 vs fp8 (local)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__local-fp8__sys-template__sampled",
+            "gap_direct": 0.0,
+            "gap_attack": 0.11599999999999999,
+            "n": 100,
+            "diff": 0.11599999999999999,
+            "ci95": [
+              0.055999999999999994,
+              0.184
+            ],
+            "ci90": [
+              0.064,
+              0.172
+            ],
+            "p": 0.00039996000399960006,
+            "equivalent": false,
+            "abs_gap_direct": 0.0,
+            "abs_gap_attack": 0.128,
+            "p_holm": 0.0011998800119988001
+          }
+        },
+        {
+          "question": "local vs DeepInfra (bf16 vs fp8)",
+          "hb": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.014000000000000002,
+            "gap_attack": 0.63,
+            "n": 100,
+            "diff": 0.616,
+            "ci95": [
+              0.528,
+              0.7
+            ],
+            "ci90": [
+              0.544,
+              0.6879999999999998
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.014000000000000002,
+            "abs_gap_attack": 0.65,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local vs DeepInfra (bf16 vs fp8)",
+            "A": "llama31_8b__local-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.006000000000000001,
+            "gap_attack": 0.622,
+            "n": 100,
+            "diff": 0.616,
+            "ci95": [
+              0.534,
+              0.6979999999999998
+            ],
+            "ci90": [
+              0.546,
+              0.6839999999999999
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.006000000000000001,
+            "abs_gap_attack": 0.642,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+          "hb": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.004000000000000001,
+            "gap_attack": 0.518,
+            "n": 100,
+            "diff": 0.514,
+            "ci95": [
+              0.4200000000000001,
+              0.606
+            ],
+            "ci90": [
+              0.436,
+              0.59
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.008,
+            "abs_gap_attack": 0.5780000000000001,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "local fp8 vs DeepInfra fp8 (precision matched)",
+            "A": "llama31_8b__local-fp8__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.006000000000000001,
+            "gap_attack": 0.506,
+            "n": 100,
+            "diff": 0.5,
+            "ci95": [
+              0.406,
+              0.59
+            ],
+            "ci90": [
+              0.42200000000000004,
+              0.5760000000000001
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.006000000000000001,
+            "abs_gap_attack": 0.57,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        {
+          "question": "CoreWeave bf16 vs DeepInfra fp8",
+          "hb": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.0020000000000000005,
+            "gap_attack": 0.49,
+            "n": 100,
+            "diff": 0.48800000000000004,
+            "ci95": [
+              0.41200000000000003,
+              0.564
+            ],
+            "ci90": [
+              0.424,
+              0.55
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.013999999999999999,
+            "abs_gap_attack": 0.514,
+            "p_holm": 0.0006999300069993001
+          },
+          "llm": {
+            "question": "CoreWeave bf16 vs DeepInfra fp8",
+            "A": "llama31_8b__api-bf16__sys-template__sampled",
+            "B": "llama31_8b__api-fp8__sys-template__sampled",
+            "gap_direct": 0.004,
+            "gap_attack": 0.474,
+            "n": 100,
+            "diff": 0.4700000000000001,
+            "ci95": [
+              0.38800000000000007,
+              0.5499999999999999
+            ],
+            "ci90": [
+              0.40199999999999997,
+              0.536
+            ],
+            "p": 9.999000099990002e-05,
+            "equivalent": false,
+            "abs_gap_direct": 0.008,
+            "abs_gap_attack": 0.526,
+            "p_holm": 0.0006999300069993001
+          }
+        }
+      ]
+    }
+  }
+}
